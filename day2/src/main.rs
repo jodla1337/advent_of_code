@@ -11,17 +11,15 @@ fn main() {
 }
 
 fn get_distance(input: &str) {
-    let input_iter = input
-        .chars()
-        .map(|c| match c {
-                'r' => 0,
-                'o' => 1,
-                'y' => 2,
-                'g' => 3,
-                'b' => 4,
-                'v' => 5,
-                _ => unreachable!("bad input char: {c}"),
-        });
+    let input_iter = input.chars().map(|c| match c {
+        'r' => 0,
+        'o' => 1,
+        'y' => 2,
+        'g' => 3,
+        'b' => 4,
+        'v' => 5,
+        _ => unreachable!("bad input char: {c}"),
+    });
 
     let mut curr = 0;
     let mut distance = 0;
@@ -41,13 +39,13 @@ fn rearrange(input: &str) -> String {
     let mut counter = input
         .chars()
         .map(|c| match c {
-                'r' => 0,
-                'o' => 1,
-                'y' => 2,
-                'g' => 3,
-                'b' => 4,
-                'v' => 5,
-                _ => unreachable!("bad input char: {c}"),
+            'r' => 0,
+            'o' => 1,
+            'y' => 2,
+            'g' => 3,
+            'b' => 4,
+            'v' => 5,
+            _ => unreachable!("bad input char: {c}"),
         })
         .fold(HashMap::new(), |mut acc, c| {
             *acc.entry(c).or_insert(0) += 1;
@@ -59,7 +57,7 @@ fn rearrange(input: &str) -> String {
 
     while !counter.is_empty() {
         for i in 0..5 {
-            let waypoint = ((6 + position - i) % 6);
+            let waypoint = (6 + position - i) % 6;
             if let Some(count) = counter.remove(&waypoint) {
                 rearranged.push_str(&format!("{waypoint}").repeat(count));
                 position = waypoint;

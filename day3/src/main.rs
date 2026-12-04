@@ -1,5 +1,3 @@
-use std::env::join_paths;
-
 fn main() {
     let input = include_str!("../input").trim();
 
@@ -35,7 +33,6 @@ fn main() {
                         for dy in 0..=(y - dx).min(x_max - x) {
                             if [
                                 forest[y - dy][x - dx],
-                                true,
                                 forest[y - dy - dx][x - dx + dy],
                                 forest[y - dx][x + dy],
                             ]
