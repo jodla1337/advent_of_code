@@ -1,4 +1,4 @@
-use std::{collections::HashMap, error::Error};
+use std::error::Error;
 
 #[derive(Debug)]
 enum Clue {
@@ -41,7 +41,7 @@ impl TryFrom<&str> for Clue {
 fn main() {
     let input = include_str!("../input").trim().split('\n');
 
-    let mut clues: Vec<(String, Clue)> = input
+    let clues: Vec<(String, Clue)> = input
         .map(|c| c.split_once(' ').unwrap())
         .filter_map(|(location, clue)| {
             Clue::try_from(clue)
